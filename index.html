@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>System Warning 😈</title>
+
+<style>
+body {
+  background: black;
+  color: red;
+  text-align: center;
+  font-family: Arial;
+}
+
+/* blink effect */
+@keyframes blink {
+  0% { background: black; }
+  50% { background: red; }
+  100% { background: black; }
+}
+
+.blink {
+  animation: blink 0.2s infinite;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Virus Detected</h1>
+<button onclick="start()">Tap to clean system</button>
+
+<audio id="sound" preload="auto">
+  <source src="sound/sound.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let running = true;
+
+function start() {
+
+  // 🔊 play sound
+  let audio = document.getElementById("sound");
+  audio.currentTime = 0;
+  audio.play().catch(() => {
+    alert("Tap again 😅");
+  });
+
+  // full screen
+  document.documentElement.requestFullscreen();
+
+  // start prank
+  prankLoop();
+
+  // stop after 30 sec
+  setTimeout(() => {
+    running = false;
+    alert("System recovered 😅");
+  }, 300000);
+}
+
+function prankLoop() {
+  if (!running) return;
+
+  alert("⚠️ System processing...");
+  document.body.classList.toggle("blink");
+
+  setTimeout(prankLoop, 500); // safe delay
+}
+</script>
+
+</body>
+</html>
